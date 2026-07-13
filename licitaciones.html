@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEVEN PHARMA - Licitaciones</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="dashboard.html">
+                <i class="fas fa-hospital me-2"></i>SEVEN PHARMA
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-chart-pie me-1"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="hospitales.html">
+                            <i class="fas fa-hospital me-1"></i> Hospitales
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="licitaciones.html">
+                            <i class="fas fa-file-contract me-1"></i> Licitaciones
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="entregas.html">
+                            <i class="fas fa-truck me-1"></i> Entregas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="reportes.html">
+                            <i class="fas fa-chart-bar me-1"></i> Reportes
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="text-light" id="userInfo">
+                        <i class="fas fa-user-circle me-1"></i>
+                        <span id="userName">Usuario</span>
+                    </span>
+                    <button class="btn btn-outline-light btn-sm" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt me-1"></i> Salir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido de Licitaciones -->
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold">
+                <i class="fas fa-file-contract text-success me-2"></i>Gestión de Licitaciones
+            </h2>
+            <button class="btn btn-success btn-lg" data-bs-toggle="modal" data-bs-target="#licitacionModal" onclick="window.resetFormLicitacion()">
+                <i class="fas fa-plus me-2"></i>Nueva Licitación
+            </button>
+        </div>
+
+        <div id="alertMessage"></div>
+
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Código</th>
+                                <th>Fecha Ganada</th>
+                                <th>Monto</th>
+                                <th>Estado</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="licitacionesBody">
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4">Cargando...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Licitación -->
+    <div class="modal fade" id="licitacionModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" id="licitacionModalTitle">
+                        <i class="fas fa-file-contract text-success me-2"></i>Nueva Licitación
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="licitacionForm">
+                        <input type="hidden" id="licitacionId">
+                        <div class="mb-3">
+                            <label for="codigo" class="form-label fw-semibold">Código *</label>
+                            <input type="text" class="form-control" id="codigo" placeholder="Ej: SEACE-2026-001" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="fechaGanada" class="form-label fw-semibold">Fecha Ganada *</label>
+                            <input type="date" class="form-control" id="fechaGanada" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="monto" class="form-label fw-semibold">Monto (S/) *</label>
+                            <input type="number" step="0.01" class="form-control" id="monto" placeholder="150000.00" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="estadoLicitacion" class="form-label fw-semibold">Estado</label>
+                            <select class="form-select" id="estadoLicitacion">
+                                <option value="ACTIVA">ACTIVA</option>
+                                <option value="FINALIZADA">FINALIZADA</option>
+                                <option value="CANCELADA">CANCELADA</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success fw-semibold" id="saveLicitacionBtn">
+                        <i class="fas fa-save me-2"></i>Guardar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/api.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/licitaciones.js"></script>
+</body>
+</html>

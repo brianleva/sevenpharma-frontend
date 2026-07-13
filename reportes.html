@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEVEN PHARMA - Reportes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="dashboard.html">
+                <i class="fas fa-hospital me-2"></i>SEVEN PHARMA
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-chart-pie me-1"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="hospitales.html">
+                            <i class="fas fa-hospital me-1"></i> Hospitales
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="licitaciones.html">
+                            <i class="fas fa-file-contract me-1"></i> Licitaciones
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="entregas.html">
+                            <i class="fas fa-truck me-1"></i> Entregas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="reportes.html">
+                            <i class="fas fa-chart-bar me-1"></i> Reportes
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="text-light" id="userInfo">
+                        <i class="fas fa-user-circle me-1"></i>
+                        <span id="userName">Usuario</span>
+                    </span>
+                    <button class="btn btn-outline-light btn-sm" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt me-1"></i> Salir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido de Reportes -->
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold">
+                <i class="fas fa-chart-bar text-info me-2"></i>Gestión de Reportes
+            </h2>
+            <button class="btn btn-info btn-lg text-white" data-bs-toggle="modal" data-bs-target="#reporteModal" onclick="window.resetFormReporte()">
+                <i class="fas fa-plus me-2"></i>Nuevo Reporte
+            </button>
+        </div>
+
+        <div id="alertMessage"></div>
+
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle" id="reportesTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuario</th>
+                                <th>Tipo</th>
+                                <th>Fecha Generación</th>
+                                <th>Formato</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportesBody">
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4">Cargando...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Reporte -->
+    <div class="modal fade" id="reporteModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" id="reporteModalTitle">
+                        <i class="fas fa-chart-bar text-info me-2"></i>Nuevo Reporte
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="reporteForm">
+                        <input type="hidden" id="reporteId">
+                        
+                        <div class="mb-3">
+                            <label for="idUsuario" class="form-label fw-semibold">Usuario *</label>
+                            <select class="form-select" id="idUsuario" required>
+                                <option value="">Seleccione un usuario...</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="tipo" class="form-label fw-semibold">Tipo de Reporte *</label>
+                            <input type="text" class="form-control" id="tipo" 
+                                   placeholder="Ej: KPI_OTIF, ENTREGAS_PENDIENTES, etc." required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="formatoReporte" class="form-label fw-semibold">Formato</label>
+                            <select class="form-select" id="formatoReporte">
+                                <option value="PDF">PDF</option>
+                                <option value="EXCEL">EXCEL</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-info text-white fw-semibold" id="saveReporteBtn">
+                        <i class="fas fa-save me-2"></i>Guardar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/api.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/reportes.js"></script>
+</body>
+</html>
